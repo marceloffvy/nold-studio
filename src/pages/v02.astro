@@ -31,16 +31,20 @@ const ciclo = [
   description="A Nold projeta tudo o que o seu cliente encontra: o que ele lê, o que ele toca e o que ele assiste. Comece pelo diagnóstico gratuito."
   noindex
 >
-  <header class="nv">
-    <a href={inicio} aria-label="Nold, início"><span class="wm" role="img" aria-label="nold"></span></a>
+  <!-- ao rolar, como na home no ar: a logo vira o símbolo, o relógio some e os links recolhem no menu -->
+  <header class="nv" data-nv>
+    <a class="nv__lg" href={inicio} aria-label="Nold, início"><span class="wm" aria-hidden="true"></span><span class="nv__sb" aria-hidden="true"><img src="/v2/marca/nold-simbolo-v2.svg" alt="" width="44" height="40" /></span></a>
     <span class="nv__h" id="hora">São Paulo</span>
-    <nav class="nv__m" aria-label="Navegação principal">
-      <a href="#trabalho">Trabalho</a>
-      <a href="#metodo">Método</a>
-      <a href="#lugar">O lugar</a>
-      <a href="#quem-faz">Quem faz</a>
+    <div class="nv__m">
+      <nav class="nv__l" id="nv-links" aria-label="Navegação principal">
+        <a href="#trabalho">Trabalho</a>
+        <a href="#metodo">Método</a>
+        <a href="#lugar">O lugar</a>
+        <a href="#quem-faz">Quem faz</a>
+      </nav>
+      <button class="nv__bg" type="button" aria-controls="nv-links" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
       <a class="dg" href={diag("home-menu")}><span class="px"></span>Diagnóstico</a>
-    </nav>
+    </div>
   </header>
 
   <main>
@@ -169,9 +173,17 @@ const ciclo = [
               <span class="lbl">Lê</span><h5 class="t3">Gráfica e <em>verbal</em></h5><p>Logo, cores, letras, o que a marca diz.</p>
               <div class="tri__f"><img src="/v2/img/keiko-cartao.jpg" alt="" loading="lazy" /><img src="/v2/img/lk-feed.jpg" alt="" loading="lazy" /><img src="/v2/img/mf-cartaz.jpg" alt="" loading="lazy" /></div>
             </div>
-            <div class="tri__c">
-              <span class="lbl">Assiste</span><h5 class="t3">Audio<em>visual</em></h5><p>Cenário, roteiro, edição e a trilha.</p>
-              <div class="tri__f"><img src="/v2/img/av-b49.jpg" alt="" loading="lazy" /><img src="/v2/img/av-b27.jpg" alt="" loading="lazy" /><img src="/v2/img/av-depoimento.jpg" alt="" loading="lazy" /></div>
+            <div class="tri__c tri__c--av">
+              <span class="lbl">Assiste</span><h5 class="t3">Audio<em>visual</em></h5><p>Tudo o que aparece no quadro foi pensado antes de gravar. Depois vêm a edição e a trilha.</p>
+              <figure class="av">
+                <div class="av__q">
+                  <img src="/v2/img/av-quadro.jpg" width="720" height="735" loading="lazy" alt="Frame de um vídeo da Biliart gravado pela Nold: ela fala para a câmera, com o nome da clínica iluminado na parede atrás." />
+                  <span class="pin pin--c" style="--x:66%;--y:30%"><i></i><span class="pin__t"><b class="lbl">Cenário</b><em>A marca na parede, atrás de quem fala.</em></span></span>
+                  <span class="pin pin--e" style="--x:85%;--y:50%"><i></i><span class="pin__t"><b class="lbl">Luz</b><em>Quente, vinda dos dois lados.</em></span></span>
+                  <span class="pin pin--e" style="--x:46%;--y:66%"><i></i><span class="pin__t"><b class="lbl">Roteiro</b><em>Cada frase escrita antes de gravar.</em></span></span>
+                  <span class="pin pin--e" style="--x:79%;--y:85%"><i></i><span class="pin__t"><b class="lbl">Figurino</b><em>Escolhido junto com o cenário.</em></span></span>
+                </div>
+              </figure>
             </div>
             <div class="tri__c">
               <span class="lbl">Toca</span><h5 class="t3">Arquite<em>tônica</em></h5><p>Fachada, balcão, luz e o lugar inteiro.</p>
@@ -300,6 +312,23 @@ const ciclo = [
       t(); setInterval(t, 20000);
 
       var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // navbar: recolhe ao rolar; o menu abre e fecha pelo botão
+      var nv = document.querySelector("[data-nv]"), bg = nv && nv.querySelector(".nv__bg");
+      function fecha() { nv.classList.remove("is-open"); bg.setAttribute("aria-expanded", "false"); bg.setAttribute("aria-label", "Abrir menu"); }
+      if (nv && bg) {
+        var rola = function () { var r = window.scrollY > 40; if (r !== nv.classList.contains("is-scrolled")) { nv.classList.toggle("is-scrolled", r); fecha(); } };
+        bg.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var aberto = nv.classList.toggle("is-open");
+          bg.setAttribute("aria-expanded", String(aberto)); bg.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+        });
+        nv.querySelectorAll(".nv__l a").forEach(function (a) { a.addEventListener("click", fecha); });
+        document.addEventListener("click", function (e) { if (!nv.contains(e.target)) fecha(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nv.classList.contains("is-open")) { fecha(); bg.focus(); } });
+        window.addEventListener("scroll", rola, { passive: true });
+        rola();
+      }
 
       // Ciclo: o vídeo só carrega e roda quando aparece na tela
       if ("IntersectionObserver" in window && !calmo) {
