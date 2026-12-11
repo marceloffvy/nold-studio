@@ -1,0 +1,866 @@
+{
+ "intro": {
+  "rotulo": "Diagnóstico Nold · gratuito",
+  "titulo": "O que está travando o seu <em>negócio?</em>",
+  "texto": "Cinco minutos. No fim, uma nota de 0 a 100, por onde começar e um PDF para guardar.",
+  "imagem": "/v2/img/diag/diag-dinheiro.jpg",
+  "nota": "Ninguém pede seus dados para começar.",
+  "botao": "Começar"
+ },
+ "perfil": [
+  {
+   "id": "momento",
+   "pergunta": "Onde você está hoje?",
+   "tipo": "escolha",
+   "ajuda": null,
+   "opcoes": [
+    {
+     "rotulo": "Quero entender como está o meu negócio",
+     "valor": "explorar"
+    },
+    {
+     "rotulo": "Já sei o que preciso melhorar no meu negócio",
+     "valor": "decidido"
+    }
+   ]
+  },
+  {
+   "id": "negocio",
+   "pergunta": "Como se chama o seu negócio?",
+   "tipo": "texto",
+   "ajuda": "Ex.: Café da Esquina",
+   "opcoes": []
+  },
+  {
+   "id": "ramo",
+   "pergunta": "Em que ramo ele está?",
+   "tipo": "escolha",
+   "ajuda": null,
+   "opcoes": [
+    {
+     "rotulo": "Saúde",
+     "valor": "saude"
+    },
+    {
+     "rotulo": "Estética e beleza",
+     "valor": "estetica"
+    },
+    {
+     "rotulo": "Comida e bebida",
+     "valor": "comida"
+    },
+    {
+     "rotulo": "Moda e varejo",
+     "valor": "varejo"
+    },
+    {
+     "rotulo": "Serviços: advocacia, consultoria, contabilidade",
+     "valor": "servicos"
+    },
+    {
+     "rotulo": "Educação",
+     "valor": "educacao"
+    },
+    {
+     "rotulo": "Tecnologia",
+     "valor": "tecnologia"
+    },
+    {
+     "rotulo": "Indústria",
+     "valor": "industria"
+    },
+    {
+     "rotulo": "Outro",
+     "valor": "outro"
+    }
+   ]
+  },
+  {
+   "id": "espaco",
+   "pergunta": "Você recebe clientes num lugar físico?",
+   "tipo": "escolha",
+   "ajuda": null,
+   "opcoes": [
+    {
+     "rotulo": "Sim, tenho um espaço",
+     "valor": "sim"
+    },
+    {
+     "rotulo": "Não, atendo on-line ou vou até o cliente",
+     "valor": "nao"
+    }
+   ]
+  },
+  {
+   "id": "objetivo",
+   "pergunta": "Se pudesse mudar uma coisa nos próximos seis meses, qual seria?",
+   "tipo": "escolha",
+   "ajuda": "O resultado vai olhar para ela primeiro.",
+   "opcoes": [
+    {
+     "rotulo": "Mais gente nova chegando",
+     "valor": "chegar"
+    },
+    {
+     "rotulo": "Cobrar mais pelo que eu já faço",
+     "valor": "cobrar"
+    },
+    {
+     "rotulo": "Fazer quem já veio voltar",
+     "valor": "voltar"
+    },
+    {
+     "rotulo": "Ser lembrado e indicado",
+     "valor": "lembrar"
+    },
+    {
+     "rotulo": "Encher os horários vazios",
+     "valor": "encher"
+    },
+    {
+     "rotulo": "Sobrar mais dinheiro no fim do mês",
+     "valor": "sobrar"
+    }
+   ]
+  }
+ ],
+ "comodos": [
+  {
+   "id": "receita",
+   "nome": "A receita",
+   "curto": "Receita",
+   "so_com_espaco": false,
+   "imagem": "/v2/img/diag/diag-dinheiro.jpg",
+   "abertura": [
+    {
+     "id": "fat_atual",
+     "pergunta": "Hoje, quanto o negócio fatura por ano, mais ou menos?",
+     "ajuda": "Ninguém vê esse número além da Nold. Ele serve para comparar você com negócios do mesmo tamanho.",
+     "opcoes": [
+      {
+       "rotulo": "Até R$ 500 mil",
+       "valor": "ate500k"
+      },
+      {
+       "rotulo": "De R$ 500 mil a R$ 2 milhões",
+       "valor": "500k-2mi"
+      },
+      {
+       "rotulo": "De R$ 2 a 10 milhões",
+       "valor": "2-10mi"
+      },
+      {
+       "rotulo": "Mais de R$ 10 milhões",
+       "valor": "10mi+"
+      },
+      {
+       "rotulo": "Prefiro não dizer",
+       "valor": "nd"
+      }
+     ]
+    },
+    {
+     "id": "fat_meta",
+     "pergunta": "E quanto você quer crescer nos próximos dois anos?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Quero manter onde estou, com mais tranquilidade",
+       "valor": "manter"
+      },
+      {
+       "rotulo": "Crescer até 30%",
+       "valor": "30"
+      },
+      {
+       "rotulo": "Dobrar",
+       "valor": "dobrar"
+      },
+      {
+       "rotulo": "Mais que dobrar",
+       "valor": "mais"
+      }
+     ]
+    }
+   ],
+   "perguntas": [
+    {
+     "id": "d1",
+     "texto": "Qual produto ou serviço deixa mais dinheiro no seu bolso, depois de pagar o que ele custa?",
+     "ajuda": "Responda de cabeça, sem abrir planilha.",
+     "opcoes": [
+      {
+       "rotulo": "Sei qual vende mais, mas não sei quanto de lucro cada um deixa.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Sei exatamente: já calculei o lucro de cada um.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Olho o total do mês. Não separo por item.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Desconfio de qual é, mas nunca fiz a conta.",
+       "pontos": 2
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "texto": "Como foi o último aumento de preço do seu negócio?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Aumentei só quando o custo apertou, e teve cliente reclamando.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Faz tempo que não aumento. Tenho medo de perder cliente.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Aumentei junto com uma melhoria que o cliente percebeu, e expliquei o porquê. Quase ninguém saiu.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Aumentei pelo valor que entrego. Perdi alguns clientes e fiquei com os que eu queria.",
+       "pontos": 2
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "texto": "Dos clientes do ano passado, quantos voltaram?",
+     "ajuda": "Se o seu serviço é de uma vez só, pense em quantos indicaram alguém.",
+     "opcoes": [
+      {
+       "rotulo": "Boa parte volta sozinha. Eu não chamo ninguém.",
+       "pontos": 2
+      },
+      {
+       "rotulo": "Não sei. Não acompanho.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Boa parte. E quando alguém some, eu chamo de volta.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Poucos. A maioria vem uma vez só.",
+       "pontos": 1
+      }
+     ]
+    }
+   ],
+   "descoberta": {
+    "numero": "8%",
+    "texto": "a mais de lucro, em média, quando o preço sobe só 1% e as vendas continuam iguais.",
+    "fonte": "McKinsey, The Power of Pricing, 2003. Média das grandes empresas americanas."
+   },
+   "leituras": {
+    "baixo": {
+     "titulo": "Você ainda não sabe o que deixa dinheiro.",
+     "texto": "O dinheiro entra, mas não dá para ver de onde vem nem quanto sobra de cada coisa. Sem isso, preço e investimento viram chute.",
+     "tarefa": "Pegue o mês passado e separe o faturamento dos três itens que mais vendem. Anote quanto sobra de cada um depois do custo. Meia hora e uma folha."
+    },
+    "medio": {
+     "titulo": "Parte da conta está clara, parte é intuição.",
+     "texto": "Você sabe o que vende e desconfia do que dá lucro. Falta virar número, para decidir sem depender do humor do mês.",
+     "tarefa": "Escolha o item que você acha que mais deixa dinheiro e faça a conta inteira: custo, tempo e material."
+    },
+    "alto": {
+     "titulo": "Você sabe de onde vem o seu dinheiro.",
+     "texto": "Você sabe o que sustenta o negócio e quem volta. Agora o trabalho é fazer mais gente querer exatamente isso.",
+     "tarefa": "Coloque o item que mais deixa dinheiro na frente esta semana: na vitrine, no topo do perfil e na primeira frase de quem atende."
+    }
+   }
+  },
+  {
+   "id": "marca",
+   "nome": "A marca",
+   "curto": "Marca",
+   "so_com_espaco": false,
+   "imagem": "/v2/img/diag/diag-marca.jpg",
+   "abertura": [],
+   "perguntas": [
+    {
+     "id": "m1",
+     "texto": "Quando um cliente indica você para um amigo, o que ele diz?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Que atende bem, é caprichado e o preço é justo.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Fala de uma coisa que só a gente faz, quase com as minhas palavras.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Não sei. Pouca gente indica.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Comenta um detalhe que eu nem sabia que chamava atenção.",
+       "pontos": 2
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "texto": "Se alguém pergunta o que o seu negócio tem de diferente, o que você responde?",
+     "ajuda": "Escolha a mais perto do que você diz de verdade.",
+     "opcoes": [
+      {
+       "rotulo": "Qualidade e atendimento.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Eu sei qual é, mas nunca coloquei em palavras.",
+       "pontos": 2
+      },
+      {
+       "rotulo": "Fico em dúvida. Não sei se a gente tem um diferencial.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Tenho uma frase clara, que só a gente pode dizer, e ela aparece em tudo: site, perfil e atendimento.",
+       "pontos": 3
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "texto": "Na hora de escolher uma cor, uma foto ou uma frase para o negócio, como você decide?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Vejo o que o concorrente faz e adapto.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Sigo umas referências, mais ou menos.",
+       "pontos": 2
+      },
+      {
+       "rotulo": "Tem um guia com cores, letras e fotos. O que foge dele não sai.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Pelo que eu, ou quem faz as artes, acha bonito na hora.",
+       "pontos": 1
+      }
+     ]
+    }
+   ],
+   "descoberta": {
+    "numero": "23%",
+    "texto": "é quanto as empresas acreditam que venderiam a mais se a marca aparecesse igual em todo lugar: site, perfil, fachada e atendimento.",
+    "fonte": "Demand Metric e Lucidpress, pesquisa com empresas, 2016."
+   },
+   "leituras": {
+    "baixo": {
+     "titulo": "Hoje o seu negócio parece com os outros do ramo.",
+     "texto": "Quando tudo parece igual, o cliente compara pelo preço. Quase sempre a diferença existe. Só ainda não foi dita.",
+     "tarefa": "Escreva dez coisas que só acontecem no seu negócio. Risque tudo o que um concorrente também poderia dizer. O que sobrar é o começo da sua marca."
+    },
+    "medio": {
+     "titulo": "Tem um jeito seu, mas ele muda de lugar para lugar.",
+     "texto": "Ele aparece no atendimento e em alguns posts, mas depende de quem faz. Quem chega pela primeira vez vê só um pedaço.",
+     "tarefa": "Escreva numa frase o que vocês fazem que ninguém faz. Mostre para dois clientes sem explicar. Se eles reconhecem, a frase está pronta."
+    },
+    "alto": {
+     "titulo": "Dá para reconhecer você sem ver o nome.",
+     "texto": "Você tem um jeito próprio e protege ele nas decisões pequenas. O cuidado agora é manter isso quando mais gente decidir junto.",
+     "tarefa": "Coloque lado a lado as últimas dez coisas que o negócio publicou e tire a que mais destoa. Ela mostra onde o padrão ainda escapa."
+    }
+   }
+  },
+  {
+   "id": "entrada",
+   "nome": "A entrada",
+   "curto": "Entrada",
+   "so_com_espaco": false,
+   "imagem": "/v2/img/diag/diag-porta.jpg",
+   "abertura": [],
+   "perguntas": [
+    {
+     "id": "p1",
+     "texto": "Alguém ouviu falar de você e procura o nome no Google. O que aparece?",
+     "ajuda": "Se der, faça o teste agora no celular.",
+     "opcoes": [
+      {
+       "rotulo": "Aparece, mas com foto, horário ou telefone desatualizado.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Tudo em dia: horário, fotos recentes, avaliações respondidas e um jeito de falar comigo.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Pouca coisa, ou coisa antiga que eu não controlo.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "A ficha no Google e o meu site ou Instagram, quase tudo em dia.",
+       "pontos": 2
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "texto": "Alguém viu o seu perfil e quer comprar ou marcar. O que ela faz?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Clica no link, cai no WhatsApp e espera alguém responder.",
+       "pontos": 2
+      },
+      {
+       "rotulo": "Não tem link nem botão. Ela precisa procurar como falar comigo.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Consegue comprar ou marcar sozinha, na hora, sem esperar ninguém.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Tem link, mas passa por telas confusas.",
+       "pontos": 1
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "texto": "Alguém manda mensagem perguntando o preço. O que acontece?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Mando só o valor.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Resposta rápida e pronta: primeiro o que a pessoa leva, depois o valor.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Respondo quando dá. Às vezes no dia seguinte.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Respondo rápido e pergunto o que ela precisa antes do valor.",
+       "pontos": 2
+      }
+     ]
+    }
+   ],
+   "descoberta": {
+    "numero": "76%",
+    "texto": "das pessoas que procuram pelo celular um lugar perto delas visitam um em até 24 horas.",
+    "fonte": "Google, Think with Google."
+   },
+   "leituras": {
+    "baixo": {
+     "titulo": "Quem procura você não acha o caminho.",
+     "texto": "A pessoa encontra pouco, ou encontra e não sabe o próximo passo. Parte desiste antes de falar com alguém, e você nunca fica sabendo.",
+     "tarefa": "Procure o nome do negócio no Google, pelo celular, como se fosse cliente, e tente comprar. Anote cada vez que você hesitar."
+    },
+    "medio": {
+     "titulo": "O cliente chega, mas o caminho tem atrito.",
+     "texto": "Em algum ponto fica lento ou confuso, e cada passo a mais gasta a vontade de quem já estava decidido.",
+     "tarefa": "De outro número, mande para o seu negócio a pergunta mais comum de cliente. Cronometre a resposta e leia como se fosse a primeira vez."
+    },
+    "alto": {
+     "titulo": "Quem procura, encontra e compra.",
+     "texto": "O caminho é curto e claro. O cuidado agora é manter tudo em dia e fazer a primeira resposta soar como o resto do negócio.",
+     "tarefa": "Pergunte a três clientes recentes como acharam vocês e o que quase os fez desistir."
+    }
+   }
+  },
+  {
+   "id": "lugar",
+   "nome": "O lugar",
+   "curto": "Lugar",
+   "so_com_espaco": true,
+   "imagem": "/v2/img/diag/diag-lugar.jpg",
+   "abertura": [],
+   "perguntas": [
+    {
+     "id": "l1",
+     "texto": "Quando alguém entra no seu espaço, dá para saber que é o seu negócio, e não outro do mesmo ramo?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Está bonito, mas podia ser de qualquer um.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Conta uma parte. Tem coisa que ficou para depois.",
+       "pontos": 2
+      },
+      {
+       "rotulo": "Está do jeito que deu para fazer.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Dá. A pessoa sente o clima antes de falar com alguém.",
+       "pontos": 3
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "texto": "O seu espaço dá vontade de fotografar? O cliente posta e marca vocês?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Sim. Os clientes fotografam e marcam a gente sem ninguém pedir.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Não. É um espaço funcional, só isso.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Tem um canto ou outro que rende foto.",
+       "pontos": 2
+      },
+      {
+       "rotulo": "É agradável, mas ninguém fotografa.",
+       "pontos": 1
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "texto": "Como é passar o dia no seu espaço, para o cliente e para quem trabalha aí?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Funciona, mas ninguém pensou no conforto de quem fica.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Agradável e funcional para os dois: o cliente se sente bem e a equipe trabalha com conforto.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "É apertado ou improvisado, para o cliente e para a equipe.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "O cliente se sente bem, mas a equipe se vira com o que tem.",
+       "pontos": 2
+      }
+     ]
+    }
+   ],
+   "descoberta": {
+    "numero": "1973",
+    "texto": "foi quando Philip Kotler deu nome a isso: atmosfera. Quando produtos e preços se parecem, é o ambiente que pesa na escolha.",
+    "fonte": "Philip Kotler, Atmospherics as a Marketing Tool, Journal of Retailing, 1973."
+   },
+   "leituras": {
+    "baixo": {
+     "titulo": "O lugar ainda não diz quem você é.",
+     "texto": "Antes de qualquer palavra, o lugar já falou com o cliente. Hoje ele diz pouco, ou diz algo que você não escolheu.",
+     "tarefa": "Entre no seu espaço como um cliente novo e fotografe as três primeiras coisas que aparecem. No dia seguinte, veja se elas contam quem você é."
+    },
+    "medio": {
+     "titulo": "Tem cuidado, com cantos no improviso.",
+     "texto": "Algumas partes funcionam, outras foram resolvidas com o que deu na hora. Cliente e equipe sentem, mesmo sem saber explicar.",
+     "tarefa": "Escolha o ponto que todo cliente vê, a entrada ou a espera, e refaça só ele, pensando em como ele fica numa foto."
+    },
+    "alto": {
+     "titulo": "O lugar já vende por você.",
+     "texto": "Quem chega entende o clima, fotografa e mostra para os outros. Isso é raro e pede manutenção.",
+     "tarefa": "Observe por uma semana o que os clientes fotografam ou comentam. É isso que vale mostrar mais."
+    }
+   }
+  },
+  {
+   "id": "fala",
+   "nome": "A fala",
+   "curto": "Fala",
+   "so_com_espaco": false,
+   "imagem": "/v2/img/diag/diag-fala.jpg",
+   "abertura": [],
+   "perguntas": [
+    {
+     "id": "f1",
+     "texto": "O que você publica nas redes sai de onde?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "De ideias que vi dar certo em outros perfis.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "De assuntos fixos, cada um ligado a algo que eu quero vender.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Da pressa, quando dá.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Tenho dia certo para postar. O assunto eu escolho na semana.",
+       "pontos": 2
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "texto": "Seu perfil, seu WhatsApp e você ao vivo parecem a mesma pessoa?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Mais ou menos. O perfil é mais arrumado do que a gente.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Parecem, e o jeito de falar está escrito para quem responde no meu lugar.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Cada um tem um jeito. Depende de quem cuida.",
+       "pontos": 0
+      },
+      {
+       "rotulo": "Parecem, porque tudo passa por mim.",
+       "pontos": 2
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "texto": "Nos últimos três meses, você sabe qual post trouxe cliente?",
+     "ajuda": null,
+     "opcoes": [
+      {
+       "rotulo": "Sei quais tiveram mais curtida. Se trouxeram cliente, não sei.",
+       "pontos": 1
+      },
+      {
+       "rotulo": "Sei. Pergunto a quem chega como conheceu a gente e anoto.",
+       "pontos": 3
+      },
+      {
+       "rotulo": "Às vezes um cliente comenta que viu um vídeo.",
+       "pontos": 2
+      },
+      {
+       "rotulo": "Não sei. Publico e não acompanho.",
+       "pontos": 0
+      }
+     ]
+    }
+   ],
+   "descoberta": {
+    "numero": "88%",
+    "texto": "das pessoas confiam mais na indicação de quem conhecem do que em qualquer outro tipo de propaganda.",
+    "fonte": "Nielsen, Trust in Advertising, 2021. Mais de 40 mil pessoas no mundo."
+   },
+   "leituras": {
+    "baixo": {
+     "titulo": "Cada post começa do zero.",
+     "texto": "Quase nada se soma de uma semana para outra, e fica difícil saber o que trouxe alguém até a porta.",
+     "tarefa": "Escreva as dez perguntas que os clientes mais fazem antes de comprar. Cada uma é um post pronto, e a resposta você já sabe."
+    },
+    "medio": {
+     "titulo": "A fala tem rumo em alguns pontos.",
+     "texto": "Parte tem direção, parte depende do dia ou de quem posta. Falta ligar o que você publica a quem chega.",
+     "tarefa": "Durante um mês, pergunte a todo cliente novo como conheceu vocês e anote. No fim, você sabe qual assunto trabalha a seu favor."
+    },
+    "alto": {
+     "titulo": "A sua voz já tem dono.",
+     "texto": "O que você diz tem direção e combina com o resto do negócio. O trabalho agora é manter a mesma voz em tudo, do vídeo à mensagem de confirmação.",
+     "tarefa": "Pegue o assunto que mais rendeu mensagem e faça mais três, cada um por um ângulo."
+    }
+   }
+  }
+ ],
+ "objetivos": {
+  "chegar": {
+   "curto": "mais gente nova chegando",
+   "foco": [
+    "entrada",
+    "fala"
+   ],
+   "porque": "Gente nova descobre você pelo que você fala e decide pelo que encontra na porta."
+  },
+  "cobrar": {
+   "curto": "cobrar mais pelo que já faz",
+   "foco": [
+    "marca",
+    "receita",
+    "lugar"
+   ],
+   "porque": "Cobrar mais pede três coisas: o cliente enxergar a diferença, sentir isso no lugar e você saber quanto cada serviço deixa no caixa."
+  },
+  "voltar": {
+   "curto": "fazer quem já veio voltar",
+   "foco": [
+    "receita",
+    "lugar",
+    "fala"
+   ],
+   "porque": "Quem volta foi bem recebido, lembrou de você entre uma visita e outra e foi chamado na hora certa."
+  },
+  "lembrar": {
+   "curto": "ser lembrado e indicado",
+   "foco": [
+    "marca",
+    "lugar",
+    "fala"
+   ],
+   "porque": "Indicação nasce de um negócio fácil de descrever, com um lugar ou uma fala que as pessoas têm vontade de mostrar."
+  },
+  "encher": {
+   "curto": "encher os horários vazios",
+   "foco": [
+    "entrada",
+    "fala"
+   ],
+   "porque": "Horário vazio se enche com gente que te encontra na hora em que procura e com uma fala que dá motivo para vir naquele dia."
+  },
+  "sobrar": {
+   "curto": "sobrar mais no fim do mês",
+   "foco": [
+    "receita"
+   ],
+   "porque": "Sobrar mais começa por saber o que deixa dinheiro e o que só dá trabalho, antes de vender mais."
+  }
+ },
+ "faixas": [
+  {
+   "id": "terreno",
+   "min": 0,
+   "max": 34,
+   "nome": "Terreno",
+   "titulo": "Tem negócio aqui, esperando projeto.",
+   "texto": "Cada parte está sendo resolvida no dia a dia, por conta própria. Quase tudo que apareceu começa com uma decisão, antes de qualquer gasto."
+  },
+  {
+   "id": "esboco",
+   "min": 35,
+   "max": 59,
+   "nome": "Esboço",
+   "titulo": "O desenho existe. Falta amarrar.",
+   "texto": "Você tem acertos claros, e algumas partes andam na frente das outras. Falta fazer uma sustentar a outra."
+  },
+  {
+   "id": "casa",
+   "min": 60,
+   "max": 79,
+   "nome": "Casa de pé",
+   "titulo": "A estrutura está firme.",
+   "texto": "O negócio tem base e um jeito próprio. O próximo passo é esse jeito aparecer igual em todo lugar."
+  },
+  {
+   "id": "inconfundivel",
+   "min": 80,
+   "max": 100,
+   "nome": "Inconfundível",
+   "titulo": "Dá para reconhecer você em quase tudo.",
+   "texto": "Nenhum negócio precisa se parecer com outro, e o seu já entendeu isso. Daqui para frente, o trabalho é de cuidado fino."
+  }
+ ],
+ "portao": {
+  "pronto": {
+   "titulo": "O retrato do {negocio} está pronto.",
+   "texto": "Para ver, só falta saber para quem é.",
+   "botao": "Ver o meu resultado"
+  },
+  "campos": [
+   {
+    "id": "nome",
+    "pergunta": "Como você se chama?",
+    "motivo": null,
+    "tipo": "text",
+    "obrigatorio": true,
+    "placeholder": "Seu nome",
+    "opcoes": []
+   },
+   {
+    "id": "whatsapp",
+    "pergunta": "Qual é o seu WhatsApp?",
+    "motivo": "É por lá que chega o PDF do seu retrato.",
+    "tipo": "tel",
+    "obrigatorio": true,
+    "placeholder": "(11) 90000-0000",
+    "lgpd": "Ao continuar, você concorda que a Nold guarde estas respostas para te enviar o resultado e falar com você sobre ele. Nada é repassado a terceiros.",
+    "opcoes": []
+   },
+   {
+    "id": "instagram",
+    "pergunta": "Qual é o @ do negócio?",
+    "motivo": "Assim a gente olha o seu perfil antes de conversar.",
+    "tipo": "text",
+    "obrigatorio": false,
+    "placeholder": "@seunegocio",
+    "opcoes": []
+   }
+  ],
+  "montando": "Montando a planta do {negocio}"
+ },
+ "final": {
+  "comece": "Comece por aqui",
+  "semana": "Esta semana",
+  "cta_titulo": "Ou a gente faz <em>com você.</em>",
+  "cta_texto": "Tudo isso, e o que não coube aqui, a equipe da Nold executa: estratégia, marca, lugar e vídeo. Começa com 30 minutos com o Marcelo, que lê o seu retrato antes da conversa.",
+  "cta_botao": "Falar com a Nold no WhatsApp",
+  "pdf": "Baixar o meu retrato",
+  "assina": "Seu negócio merece ser <em>inevitável.</em>",
+  "whatsapp_msg": "Oi, Marcelo. Fiz o diagnóstico da {negocio}: nota {nota}, {faixa}. O cômodo mais fraco foi {fraco}. Quero conversar.",
+  "msg_48h": "Oi, {nome}, aqui é o Marcelo, da Nold. Vi o diagnóstico da {negocio}. O que mais me chamou atenção foi {fraco}: {titulo_fraco} Se fizer sentido, te mostro em 30 minutos por onde eu começaria."
+ },
+ "conta": {
+  "opcao": "Cada resposta vale de 0 a 3. As opções aparecem fora de ordem, sem certo ou errado à vista.",
+  "comodo": "Nota do cômodo = pontos ÷ 9 × 100. Até 33 é baixo, até 66 é médio, acima é alto.",
+  "geral": "Nota geral = soma dos pontos ÷ soma do máximo × 100. O Lugar só entra quando a pessoa recebe clientes num espaço.",
+  "faturamento": "O faturamento e a meta abrem a Receita, sem nota. Servem para qualificar o lead, não para julgar o negócio.",
+  "comece": "Comece por aqui = o cômodo de nota mais baixa entre os do foco do objetivo escolhido. Empate: vale a ordem do foco.",
+  "lacre": "A nota fica lacrada até a tela de dados. Entre os cômodos, só a planta acende e aparece uma descoberta."
+ },
+ "temperatura": [
+  {
+   "nivel": "Quente",
+   "regra": "Fatura R$ 2 milhões ou mais por ano. Ou fatura de R$ 500 mil a R$ 2 milhões e quer dobrar, ou já sabe o que precisa melhorar.",
+   "acao": "Aviso na hora no WhatsApp do Marcelo."
+  },
+  {
+   "nivel": "Morno",
+   "regra": "Fatura de R$ 500 mil a R$ 2 milhões, ou preferiu não dizer.",
+   "acao": "Mensagem das 48 horas, se não chamar antes."
+  },
+  {
+   "nivel": "Frio",
+   "regra": "Fatura até R$ 500 mil.",
+   "acao": "Fica na base. Entra na lista do conteúdo."
+  }
+ ],
+ "campos_banco": [
+  "momento",
+  "negocio",
+  "ramo",
+  "espaco",
+  "objetivo",
+  "faturamento hoje",
+  "meta de crescimento",
+  "respostas (id: pontos)",
+  "notas por cômodo",
+  "nota geral",
+  "faixa",
+  "comece por",
+  "nome",
+  "whatsapp",
+  "instagram",
+  "origem (utm_source, utm_medium, utm_campaign)",
+  "temperatura",
+  "consentimento LGPD",
+  "criado em"
+ ]
+}

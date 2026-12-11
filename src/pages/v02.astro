@@ -1,0 +1,338 @@
+---
+// Início v02 · Nold (construtora de marca). Fica em /v02 até virar a home (/).
+// Todo CTA leva ao Diagnóstico gratuito; o ?de= diz de onde a pessoa veio.
+// Cor de pontuação: coral é a padrão. Amarelo só no fecho do diagnóstico, lá embaixo.
+// Nunca as duas na mesma dobra: por isso o "Quem faz", colado no fecho, fica sem cor.
+import LayoutV2 from "../layouts/LayoutV2.astro";
+
+const inicio = "/v02"; // vira "/" quando esta página for para a home
+const diag = (de: string) => `/diagnostico?de=${de}`;
+const instagram = "https://instagram.com/nold.studio";
+const whatsapp = "https://wa.me/5511996465055";
+
+const clientes = [
+  "Clínica LK", "Keiko Hair", "MaxFocos", "Biliart", "Dela Bella", "Kaju",
+  "Biva", "Hospitalar", "Odontogon", "Instituto Sharon", "Skin Lumy",
+];
+
+// Ciclo: trechos curtos e mudos dos reels gravados (public/v2/video)
+const ciclo = [
+  { v: "lk18", tag: "Educativo" },
+  { v: "b49", tag: "Bastidor" },
+  { v: "m57", tag: "Estética" },
+  { v: "b65", tag: "Educativo" },
+  { v: "mt06", tag: "Depoimento" },
+  { v: "b27", tag: "Odontologia" },
+];
+---
+
+<LayoutV2
+  title="Nold · Construtora de marca"
+  description="A Nold projeta tudo o que o seu cliente encontra: o que ele lê, o que ele toca e o que ele assiste. Comece pelo diagnóstico gratuito."
+  noindex
+>
+  <header class="nv">
+    <a href={inicio} aria-label="Nold, início"><span class="wm" role="img" aria-label="nold"></span></a>
+    <span class="nv__h" id="hora">São Paulo</span>
+    <nav class="nv__m" aria-label="Navegação principal">
+      <a href="#trabalho">Trabalho</a>
+      <a href="#metodo">Método</a>
+      <a href="#lugar">O lugar</a>
+      <a href="#quem-faz">Quem faz</a>
+      <a class="dg" href={diag("home-menu")}><span class="px"></span>Diagnóstico</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hr">
+      <span class="lbl">Construtora de marca · São Paulo</span>
+      <h1 class="t1">Seu negócio merece ser <em>inevitável.</em></h1>
+      <p class="corpo">A Nold projeta tudo o que o seu cliente encontra: o que ele lê, o que ele toca e o que ele assiste.</p>
+      <div class="hr__a">
+        <a class="btn" href={diag("home-topo")}><span class="px"></span>Fazer o diagnóstico gratuito</a>
+        <a class="seta" href="#trabalho">Ver o trabalho →</a>
+      </div>
+    </section>
+
+    <!-- O portfólio: a colagem do site no ar, de ponta a ponta da tela -->
+    <section class="cg" id="trabalho" aria-label="Trabalho">
+      <div class="cg__m">
+        <div class="cg__c">
+          <article class="tl tl--sq"><video src="/videos/nold-entregas.mp4" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl">Nold · Entregas</span></article>
+          <div class="cg__p">
+            <article class="tl tl--sq"><video src="/videos/branding/kaju.mp4" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl">Identidade</span><span class="tl__b"><b>Kaju</b></span></article>
+            <article class="tl tl--sq"><video src="/videos/branding/biva.mp4" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl">Identidade</span><span class="tl__b"><b>Biva</b></span></article>
+          </div>
+        </div>
+        <div class="cg__c cg__c--late">
+          <div class="cg__p">
+            <article class="tl tl--sq"><video src="/videos/branding/maxfocos.mp4" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl">Identidade</span><span class="tl__b"><b>MaxFocos</b></span></article>
+            <article class="tl tl--sq"><video src="/videos/campanhas/maxfocos-verde.mp4" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl">Campanha</span><span class="tl__b"><b>MaxFocos</b></span></article>
+          </div>
+          <div class="cg__p">
+            <article class="tl tl--v"><video src="/v2/video/b50.mp4" poster="/v2/video/b50.jpg" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl"><span class="rec"><i></i>REC</span> · Cinema de bolso</span></article>
+            <article class="tl tl--v"><video src="/v2/video/m55.mp4" poster="/v2/video/m55.jpg" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl"><span class="rec"><i></i>REC</span> · Cinema de bolso</span></article>
+          </div>
+        </div>
+      </div>
+      <div class="cg__t">
+        <article class="tl tl--sq"><video src="/videos/campanhas/lk-verde.mp4" autoplay loop muted playsinline preload="metadata"></video><span class="tl__r lbl">Campanha</span><span class="tl__b"><b>Clínica LK</b></span></article>
+        <div class="cbx">
+          <a class="cbx__i cbx__i--verde" href={diag("home-conversa")}><span class="lbl">Conversa</span><b>Falar com a Nold</b><span class="cbx__s" aria-hidden="true">→</span></a>
+          <a class="cbx__i cbx__i--coral" href={diag("home-bento")}><span class="lbl">5 minutos</span><b>Fazer o diagnóstico</b><span class="cbx__s" aria-hidden="true">↓</span></a>
+        </div>
+        <div class="cg__x">
+          <span class="lbl" style="color:var(--coral)">O método</span>
+          <h2 class="t2">Nosso trabalho é um só: deixar o seu negócio <em>inconfundível.</em></h2>
+          <a class="seta" href="#metodo">Ver como funciona ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cl" aria-label="Clientes">
+      <span class="lbl">Confiam na Nold</span>
+      <div class="cl__f">
+        {clientes.map((c) => <span>{c}</span>)}
+        {clientes.map((c) => <span aria-hidden="true">{c}</span>)}
+      </div>
+    </section>
+
+    <section class="mt" id="metodo">
+      <h2 class="t2 mt__i">Do diagnóstico ao <em>filme.</em></h2>
+
+      <!-- 00 · Diagnóstico -->
+      <div class="fr">
+        <span class="fr__g" aria-hidden="true">diagnóstico</span>
+        <div class="fr__c">
+          <div>
+            <div class="fr__n"><span class="lbl">00</span><span class="lbl fr__s">Porta de entrada · gratuito</span></div>
+            <h3 class="t2 fr__t">Diagnós<em>tico</em></h3>
+          </div>
+          <div>
+            <p>Cinco minutos de perguntas sobre o seu negócio, sem custo.</p>
+            <ol class="ps">
+              <li><b>1</b><span>Você responde perguntas rápidas sobre o seu negócio.</span></li>
+              <li><b>2</b><span>Recebe uma nota de 0 a 100 e vê o que está mais fraco.</span></li>
+              <li><b>3</b><span>Sai sabendo por onde começar, com um PDF para guardar.</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="rl">
+          <a class="tl tl--h" href={diag("home-metodo")}><img src="/v2/img/diag-capa.jpg" alt="A capa do diagnóstico" loading="lazy" /><span class="tl__r lbl">O diagnóstico</span><span class="tl__b"><b>A nota do seu negócio</b></span></a>
+          <a class="tl tl--v" href={diag("home-metodo")}><img src="/v2/img/diag-resultado.jpg" alt="O resultado do diagnóstico" loading="lazy" /><span class="tl__r lbl">Resultado</span><span class="tl__b"><b>Comece por aqui</b></span></a>
+        </div>
+      </div>
+
+      <!-- 01 · Fundação: a base, com as três entregas dentro -->
+      <div class="fr">
+        <span class="fr__g" aria-hidden="true">fundação</span>
+        <div class="fr__c">
+          <div>
+            <div class="fr__n"><span class="lbl">01</span><span class="lbl fr__s">A base da marca</span></div>
+            <h3 class="t2 fr__t">Funda<em>ção</em></h3>
+          </div>
+          <div>
+            <p>A marca construída de uma vez, em três partes: estratégia, identidade e experiência. Tudo o que vem depois se apoia nelas.</p>
+          </div>
+        </div>
+
+        <div class="sb">
+          <div class="sb__c">
+            <div>
+              <span class="lbl sb__n">Fundação · Estratégia</span>
+              <h4 class="t3">O motivo para o cliente escolher <em>você.</em></h4>
+            </div>
+            <div>
+              <p>O posicionamento, o nome, as frases e o que fica de fora. É a planta de tudo o que vem depois.</p>
+              <div class="chips lbl"><span>Foco</span><span>Tendência</span><span>Diferenciação</span><span>Comunicação</span></div>
+            </div>
+          </div>
+          <div class="rl rl--g" style="--n:3">
+            <div class="tl tl--h vz"><span class="lbl">Em breve</span></div>
+            <div class="tl tl--h vz"><span class="lbl">Em breve</span></div>
+            <div class="tl tl--h vz"><span class="lbl">Em breve</span></div>
+          </div>
+        </div>
+
+        <div class="sb">
+          <div class="sb__c">
+            <div>
+              <span class="lbl sb__n">Fundação · Identidade</span>
+              <h4 class="t3">O que o seu cliente <em>lê, assiste e toca.</em></h4>
+            </div>
+            <div>
+              <p>A marca inteira, com a mesma cara no perfil, no vídeo e no ambiente físico.</p>
+              <div class="chips lbl"><span>Logo</span><span>Tom de voz</span><span>Fotografia</span><span>Cenário</span><span>Espaço</span><span>Arquitetura</span></div>
+            </div>
+          </div>
+          <div class="tri">
+            <div class="tri__c">
+              <span class="lbl">Lê</span><h5 class="t3">Gráfica e <em>verbal</em></h5><p>Logo, cores, letras, o que a marca diz.</p>
+              <div class="tri__f"><img src="/v2/img/keiko-cartao.jpg" alt="" loading="lazy" /><img src="/v2/img/lk-feed.jpg" alt="" loading="lazy" /><img src="/v2/img/mf-cartaz.jpg" alt="" loading="lazy" /></div>
+            </div>
+            <div class="tri__c">
+              <span class="lbl">Assiste</span><h5 class="t3">Audio<em>visual</em></h5><p>Cenário, roteiro, edição e a trilha.</p>
+              <div class="tri__f"><img src="/v2/img/av-b49.jpg" alt="" loading="lazy" /><img src="/v2/img/av-b27.jpg" alt="" loading="lazy" /><img src="/v2/img/av-depoimento.jpg" alt="" loading="lazy" /></div>
+            </div>
+            <div class="tri__c">
+              <span class="lbl">Toca</span><h5 class="t3">Arquite<em>tônica</em></h5><p>Fachada, balcão, luz e o lugar inteiro.</p>
+              <div class="tri__f"><span class="vz"></span><span class="vz"></span><span class="vz"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb">
+          <div class="sb__c">
+            <div>
+              <span class="lbl sb__n">Fundação · Experiência</span>
+              <h4 class="t3">O caminho de <em>quem chega.</em></h4>
+            </div>
+            <div>
+              <p>A jornada do cliente, as páginas, o filme da marca e os detalhes que ele comenta com os outros.</p>
+              <div class="chips lbl"><span>Jornada</span><span>Páginas</span><span>Filme da marca</span><span>Detalhes</span></div>
+            </div>
+          </div>
+          <div class="rl rl--g" style="--n:4">
+            <div class="tl vz"><span class="lbl">Em breve</span></div>
+            <div class="tl vz"><span class="lbl">Em breve</span></div>
+            <div class="tl vz"><span class="lbl">Em breve</span></div>
+            <div class="tl vz"><span class="lbl">Em breve</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 · Ciclo -->
+      <div class="fr">
+        <span class="fr__g" aria-hidden="true">ciclo</span>
+        <div class="fr__c">
+          <div>
+            <div class="fr__n"><span class="lbl">02</span><span class="lbl fr__s">Todo mês</span></div>
+            <h3 class="t2 fr__t">Ci<em>clo</em></h3>
+          </div>
+          <div>
+            <h4 class="t3" style="margin-bottom:12px">Todo mês, o seu negócio <em>em cena.</em></h4>
+            <p>A comunicação do mês inteiro, com olhar de cinema: os vídeos, as campanhas e a leitura do que cada entrega moveu.</p>
+            <div class="chips lbl"><span>Cinema de bolso</span><span>Campanhas</span><span>Leitura de resultado</span></div>
+          </div>
+        </div>
+        <div class="rl rl--g" style="--n:6;--nm:3">
+          {ciclo.map((c) => (
+            <div class="tl tl--v">
+              <video data-src={`/v2/video/${c.v}.mp4`} poster={`/v2/video/${c.v}.jpg`} loop muted playsinline preload="none"></video>
+              <span class="tl__r lbl"><span class="rec"><i></i>REC</span><span class="tg">· {c.tag}</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap lg" id="lugar">
+      <div class="lg__c">
+        <div>
+          <span class="lbl">Toca</span>
+          <h2 class="t2" style="margin-top:12px">O lugar também <em>é marca.</em></h2>
+        </div>
+        <p class="corpo">Fachada, balcão, luz e o canto que o cliente fotografa. A Nold nasceu de arquiteto: o espaço entra no projeto, não depois dele.</p>
+      </div>
+      <div class="lg__g">
+        {[1, 2, 3, 4, 5, 6].map(() => <div class="pl vz"><span class="lbl">Em breve</span></div>)}
+      </div>
+    </section>
+
+    <section class="wrap dgt">
+      <h2 class="t2 dgt__c">E as páginas <em>onde o cliente decide.</em></h2>
+      <div class="dgt__g">
+        {[1, 2, 3, 4].map(() => <div class="vz"><span class="lbl">Em breve</span></div>)}
+      </div>
+    </section>
+
+    <section class="wrap qf" id="quem-faz">
+      <figure class="qf__f">
+        <img src="/v2/img/quem-faz.jpg" alt="Marcelo e Luísa, da Nold" loading="lazy" />
+        <figcaption><b>Marcelo e Luísa</b><span class="lbl">São Paulo</span></figcaption>
+      </figure>
+      <div class="qf__t">
+        <span class="lbl" style="opacity:.6">Quem faz</span>
+        <h2 class="t2" style="font-size:clamp(36px,3.8vw,56px)">A arquitetura e o marketing na <em>mesma mesa.</em></h2>
+        <div class="qf__p">
+          <p><b>Marcelo</b><span class="lbl">Fundador e diretor criativo</span>Arquiteto corporativo de origem. Trabalha com marcas, branding e audiovisual.</p>
+          <p><b>Luísa</b><span class="lbl">Sócia</span>Vem das empresas de tráfego e marketing.</p>
+        </div>
+        <p class="corpo">Os dois escolheram trabalhar com empresas que querem fazer diferença no próprio mercado.</p>
+      </div>
+    </section>
+
+    <section class="fe">
+      <span class="lbl" style="color:var(--amarelo)">Diagnóstico gratuito</span>
+      <h2 class="t1" style="margin-top:14px">O que está travando o seu <em>negócio?</em></h2>
+      <p class="corpo">Cinco minutos. No fim, uma nota de 0 a 100 e por onde começar.</p>
+      <div class="fe__a"><a class="btn btn--am" href={diag("home-fecho")}>Fazer o diagnóstico</a></div>
+      <span class="fe__n lbl">Para negócios que faturam a partir de R$ 2 milhões por ano</span>
+    </section>
+  </main>
+
+  <footer class="rd">
+    <div>
+      <a href={inicio} aria-label="Nold, início"><span class="wm" role="img" aria-label="nold"></span></a>
+      <p class="corpo" style="margin-top:16px;font-size:16px">A Nold projeta tudo o que o seu cliente encontra.</p>
+    </div>
+    <div>
+      <span class="lbl">Navegar</span>
+      <ul><li><a href="#trabalho">Trabalho</a></li><li><a href="#metodo">Método</a></li><li><a href="#lugar">O lugar</a></li><li><a href="#quem-faz">Quem faz</a></li></ul>
+    </div>
+    <div>
+      <span class="lbl">Começar</span>
+      <ul><li><a href={diag("home-rodape")}>Diagnóstico gratuito</a></li><li><a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a></li></ul>
+    </div>
+    <div>
+      <span class="lbl">Seguir</span>
+      <ul><li><a href={instagram} target="_blank" rel="noopener">Instagram</a></li></ul>
+    </div>
+    <div class="rd__f lbl"><span>© 2026 Nold · São Paulo</span><span>Seu negócio merece ser inevitável</span></div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      // relógio do topo
+      function t() {
+        var d = new Date(), h = document.getElementById("hora");
+        if (h) h.textContent = "São Paulo · " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+      t(); setInterval(t, 20000);
+
+      var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Ciclo: o vídeo só carrega e roda quando aparece na tela
+      if ("IntersectionObserver" in window && !calmo) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var v = e.target;
+            if (e.isIntersecting) {
+              if (v.dataset.src && !v.src) v.src = v.dataset.src;
+              var p = v.play(); if (p && p.catch) p.catch(function () {});
+            } else v.pause();
+          });
+        }, { rootMargin: "200px 0px" });
+        document.querySelectorAll("video[data-src]").forEach(function (v) { io.observe(v); });
+      }
+
+      // o 3D das caixinhas, igual ao do site no ar (só com mouse)
+      if (!matchMedia("(hover: hover) and (pointer: fine)").matches || calmo) return;
+      document.querySelectorAll(".cg .tl, .cbx, .mt .rl .tl:not(.vz)").forEach(function (el) {
+        el.addEventListener("pointerenter", function () { el.style.transition = "transform .12s linear, box-shadow .3s cubic-bezier(.22,1,.36,1)"; });
+        el.addEventListener("pointermove", function (e) {
+          var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = "perspective(900px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg) scale(1.02)";
+          el.style.setProperty("--mx", ((x + 0.5) * 100).toFixed(1) + "%");
+          el.style.setProperty("--my", ((y + 0.5) * 100).toFixed(1) + "%");
+          el.classList.add("tilt");
+        });
+        el.addEventListener("pointerleave", function () {
+          el.style.transition = "transform .55s cubic-bezier(.22,1,.36,1), box-shadow .55s cubic-bezier(.22,1,.36,1)";
+          el.style.transform = "";
+          el.classList.remove("tilt");
+        });
+      });
+    })();
+  </script>
+</LayoutV2>

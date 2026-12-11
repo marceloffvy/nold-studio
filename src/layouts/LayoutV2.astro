@@ -1,0 +1,67 @@
+---
+// Layout do sistema visual v2 da Nold (construtora de marca).
+// Fontes, logo com efeito, textura de VHS e o nold-fx.js nos títulos grandes.
+import "../styles/v2.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const SITE = "https://noldstudio.com.br";
+const {
+  title = "Nold · Construtora de marca",
+  description = "A Nold projeta tudo o que o seu cliente encontra: o que ele lê, o que ele toca e o que ele assiste. Comece pelo diagnóstico gratuito.",
+  image = "/v2/img/nold-capa.jpg",
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE).href;
+const ogImage = new URL(image, SITE).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/v2/marca/nold-simbolo-v2.svg" />
+    <link rel="preload" href="/v2/fonts/hebrinks.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/v2/fonts/aeonik-400.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F6F6F6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nold" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <slot />
+    <!-- Repassa utm_* da URL (ou da sessão) para todo link do diagnóstico: é assim que se sabe qual canal traz lead. -->
+    <script is:inline>
+      (function () {
+        var q = new URLSearchParams(location.search), utm = {};
+        ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (q.get(k)) utm[k] = q.get(k); });
+        try {
+          if (Object.keys(utm).length) sessionStorage.setItem("nold_utm", JSON.stringify(utm));
+          else utm = JSON.parse(sessionStorage.getItem("nold_utm") || "{}");
+        } catch (e) {}
+        if (!Object.keys(utm).length) return;
+        document.querySelectorAll('a[href^="/diagnostico"]').forEach(function (a) {
+          var u = new URL(a.getAttribute("href"), location.origin);
+          Object.keys(utm).forEach(function (k) { if (!u.searchParams.get(k)) u.searchParams.set(k, utm[k]); });
+          a.setAttribute("href", u.pathname + u.search);
+        });
+      })();
+    </script>
+    <script is:inline src="/v2/js/nold-fx.js" defer></script>
+  </body>
+</html>
