@@ -142,9 +142,9 @@ body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:91
 @media (max-width:900px){.rl--g{grid-template-columns:repeat(var(--nm,2),minmax(0,1fr))}}
 @media (max-width:600px){.rl--g .tg{display:none}}
 /* os três passos do diagnóstico */
-.ps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:30em}
-.ps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:baseline}
-.ps b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;color:var(--ac)}
+.ps{list-style:none;margin:18px 0 0;padding:0;max-width:34em;border-top:1px solid rgba(246,246,246,.14)}
+.ps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(246,246,246,.14)}
+.ps b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--ac)}
 /* as entregas dentro da Fundação */
 .sb{margin-top:clamp(28px,3.4vw,48px);padding-top:clamp(28px,3.4vw,48px);border-top:1px dashed rgba(246,246,246,.16)}
 .sb__c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:20px}
